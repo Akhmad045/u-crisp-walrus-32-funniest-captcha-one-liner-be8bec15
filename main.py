@@ -92,6 +92,11 @@ def self_test(dest=DEFAULT_DEST):
     if written != data:
         print("SELF-TEST FAIL: on-disk bytes differ from ENTRY", file=sys.stderr)
         return 1
+    with open(dest, "rb") as f:
+        on_disk = f.read()
+    if on_disk != data:
+        print("SELF-TEST FAIL: re-read bytes differ from ENTRY", file=sys.stderr)
+        return 1
     print("SELF-TEST OK: %d chars, %d bytes, sha256 %s"
           % (len(text), len(data), hashlib.sha256(data).hexdigest()))
     print("ENTRY: %s" % text)
